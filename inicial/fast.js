@@ -91,13 +91,14 @@
     text('Costos de procesamiento', M, y, 34, INK, 800);
     text(sh.iva ? 'IVA 21% incluido' : 'Tasas sin IVA', W - M, y + 8, 20, NAVY, 700, 'right');
     y += 48; text('Los días son corridos, no hábiles.', M, y, 18, MUTED, 400); y += 40;
-    const table = (x, top, w, heading, groups) => {
-      const rowH = 50, headH = 64; let at = top;
-      box(x, at, w, headH, 18, '#eef3f6'); text(heading, x + 26, at + 18, 24, INK, 800); at += headH;
+    // k agranda la tabla cuando va sola (sólo Point, sin QR ni cuotas al lado): ocupa todo el ancho con letra más grande.
+    const table = (x, top, w, heading, groups, k = 1) => {
+      const rowH = 50 * k, headH = 64 * k; let at = top;
+      box(x, at, w, headH, 18, '#eef3f6'); text(heading, x + 26, at + 18 * k, 24 * k, INK, 800); at += headH;
       for (const g of groups) {
         const h = rowH * g.rows.length, label = METHOD[g.method];
-        text(label, x + 22, at + h / 2 - 11, fit(label, w * .38, 19, 13, 700), INK, 700);
-        g.rows.forEach((r, i) => { const ry = at + i * rowH; text(termLabel(r.term), x + w * .44, ry + 15, 18, MUTED, 400); const rw = text(pctText(r.rate), x + w - 24, ry + 11, 24, INK, 800, 'right'); if (r.ref) strike(pctText(r.ref), x + w - 24 - rw - 12, ry + 16, 16); if (i < g.rows.length - 1) { c.fillStyle = LINE; c.fillRect(x + w * .42, ry + rowH - 1, w * .58 - 16, 1); } });
+        text(label, x + 22 * k, at + h / 2 - 11 * k, fit(label, w * .38, 19 * k, 13, 700), INK, 700);
+        g.rows.forEach((r, i) => { const ry = at + i * rowH; text(termLabel(r.term), x + w * .44, ry + 15 * k, 18 * k, MUTED, 400); const rw = text(pctText(r.rate), x + w - 24 * k, ry + 11 * k, 24 * k, INK, 800, 'right'); if (r.ref) strike(pctText(r.ref), x + w - 24 * k - rw - 12 * k, ry + 16 * k, 16 * k); if (i < g.rows.length - 1) { c.fillStyle = LINE; c.fillRect(x + w * .42, ry + rowH - 1, w * .58 - 16, 1); } });
         at += h; c.fillStyle = LINE; c.fillRect(x + 12, at - 1, w - 24, 1.5);
       }
       box(x, top, w, at - top + 6, 18, null, LINE);
@@ -110,7 +111,8 @@
       at += rh * sh.fin.length; box(x, top, w, at - top + 6, 18, null, LINE); return at + 6;
     };
     const colW = (W - M * 2 - 30) / 2;
-    const leftEnd = table(M, y, colW, 'POINT', sh.point);
+    const alone = !sh.qr && !sh.fin;
+    const leftEnd = table(M, y, alone ? W - M * 2 : colW, 'POINT', sh.point, alone ? 1.85 : 1);
     let rightEnd = y;
     if (sh.qr) rightEnd = table(M + colW + 30, y, colW, 'CÓDIGO QR', sh.qr);
     else if (sh.fin) rightEnd = finList(M + colW + 30, y, colW);
