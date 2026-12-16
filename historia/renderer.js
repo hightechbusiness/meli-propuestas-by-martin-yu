@@ -257,10 +257,47 @@
       this.pointTexture.getContext('2d').drawImage(image,left,top,right-left,bottom-top,0,0,right-left,bottom-top);
       this.pointAspect=(right-left)/(bottom-top);this.pointReady=true;
       this.pointBounds={left,top,right,bottom,sourceWidth:width,sourceHeight:height};
+      // Copia intacta de la foto: el equipo y el ticket se vuelven a pintar cuando cambia el importe del ejemplo.
+      this.pointSource=document.createElement('canvas');this.pointSource.width=right-left;this.pointSource.height=bottom-top;
+      this.pointSource.getContext('2d').drawImage(this.pointTexture,0,0);
+      this.ticketTexture=document.createElement('canvas');this.paintedAmount='';
       return true;
     }
 
-    drawPointPhoto(pose,alpha=1) {
+    // El ticket se separa de la foto: el equipo queda con la impresora vacía y el importe del ejemplo en pantalla;
+    // el papel, con el mismo importe, sale de la ranura recién después del cobro (junto con el sonido).
+    // Coordenadas en la foto original de 1254 px.
+    paintPointAmount(amount) {
+      if(!this.pointReady||!this.pointSource)return;
+      const value=Number(amount)>0?Number(amount):10000,key=String(Math.round(value*100));
+      if(this.paintedAmount===key)return;
+      this.paintedAmount=key;
+      const {left,top}=this.pointBounds,source=this.pointSource,T={x0:471,x1:787,y0:60,slot:257,cover:124};
+      const text=new Intl.NumberFormat('es-AR',{minimumFractionDigits:2,maximumFractionDigits:2}).format(value);
+      const pc=this.pointTexture.getContext('2d');
+      pc.clearRect(0,0,this.pointTexture.width,this.pointTexture.height);pc.drawImage(source,0,0);
+      // Impresora sin papel: se borra el ticket de la foto y se completa la tapa amarilla entre los laterales.
+      pc.clearRect(T.x0-left,T.y0-top,T.x1-T.x0,T.slot-T.y0);
+      const cover=pc.createLinearGradient(0,T.cover-top,0,T.slot-top);
+      cover.addColorStop(0,'rgb(253,222,6)');cover.addColorStop(.55,'rgb(250,214,3)');cover.addColorStop(.9,'rgb(206,172,4)');cover.addColorStop(1,'rgb(40,32,3)');
+      pc.fillStyle=cover;pc.fillRect(T.x0-left,T.cover-top,T.x1-T.x0,T.slot-T.cover);
+      // Importe en la pantalla (misma letra fina y gris de la foto).
+      pc.fillStyle='rgb(234,233,234)';pc.fillRect(512-left,430-top,240,66);
+      let size=66;const big=()=>`300 ${size}px "Helvetica Neue", Arial, sans-serif`,small=()=>`300 ${size*.62}px "Helvetica Neue", Arial, sans-serif`;
+      const widths=()=>{pc.font=small();const d=pc.measureText('$').width;pc.font=big();return [d,pc.measureText(text).width];};
+      let [dw,nw]=widths();while(size>30&&dw+nw+size*.18>300){size-=2;[dw,nw]=widths();}
+      const startX=630-left-(dw+nw+size*.18)/2;pc.fillStyle='#232323';pc.textBaseline='alphabetic';pc.textAlign='left';
+      pc.font=small();pc.fillText('$',startX,488-top-size*.18);pc.font=big();pc.fillText(text,startX+dw+size*.18,488-top);
+      // Ticket aparte, con el total del ejemplo.
+      const tw=T.x1-T.x0,th=T.slot-T.y0;this.ticketTexture.width=tw;this.ticketTexture.height=th;
+      const tc=this.ticketTexture.getContext('2d');tc.drawImage(source,T.x0-left,T.y0-top,tw,th,0,0,tw,th);
+      tc.fillStyle='rgb(243,242,241)';tc.fillRect(600-T.x0,187-T.y0,154,28);
+      let ts=26;tc.font=`700 ${ts}px Arial, sans-serif`;while(ts>14&&tc.measureText('$'+text).width>150){ts--;tc.font=`700 ${ts}px Arial, sans-serif`;}
+      tc.fillStyle='#161616';tc.textAlign='right';tc.textBaseline='alphabetic';tc.fillText('$'+text,752-T.x0,211-T.y0);
+      this.ticketGeometry={x:T.x0-left,y:T.y0-top,w:tw,h:th,slot:T.slot-top,lip:{x:440-left,y:254-top,w:380,h:12}};
+    }
+
+    drawPointPhoto(pose,alpha=1,print=0) {
       if(alpha<.005||!this.pointReady)return;
       const ctx=this.ctx,height=4.08,width=height*this.pointAspect;
       // One affine draw preserves the official photograph and its lettering.
@@ -270,7 +307,15 @@
       const bottomLeft=this.project(rotate({x:-width/2,y:-height/2,z:0},pose));
       ctx.save();ctx.globalAlpha=alpha;
       ctx.transform((topRight.x-topLeft.x)/this.pointTexture.width,(topRight.y-topLeft.y)/this.pointTexture.width,(bottomLeft.x-topLeft.x)/this.pointTexture.height,(bottomLeft.y-topLeft.y)/this.pointTexture.height,topLeft.x,topLeft.y);
-      ctx.drawImage(this.pointTexture,0,0);ctx.restore();
+      ctx.drawImage(this.pointTexture,0,0);
+      const g=this.ticketGeometry;
+      if(g&&print>.001){
+        // El papel sube desde la ranura: se recorta por encima de la ranura y el labio con los dientes queda adelante.
+        ctx.save();ctx.beginPath();ctx.rect(g.x-2,-this.pointTexture.height,g.w+4,this.pointTexture.height+g.slot);ctx.clip();
+        ctx.drawImage(this.ticketTexture,g.x,g.y+(1-print)*(g.h+4));ctx.restore();
+        ctx.drawImage(this.pointTexture,g.lip.x,g.lip.y,g.lip.w,g.lip.h,g.lip.x,g.lip.y,g.lip.w,g.lip.h);
+      }
+      ctx.restore();
     }
 
     drawAgreement(progress,pose) {
@@ -722,7 +767,9 @@
         this.drawBody(2.65,3.67,.045,.075,paperPose,opacity,true);
         this.mapTexture(this.paperTexture,2.65,3.67,.026,paperPose,opacity,(1-smooth(0,.2,p))*.07);
       }
-      this.drawPointPhoto(devicePose,deviceAlpha);
+      this.paintPointAmount(comparison.amount);
+      // El ticket se imprime después del cobro aprobado, al mismo tiempo que suena el cobro (0,825).
+      this.drawPointPhoto(devicePose,deviceAlpha,smooth(.825,.9,p));
       this.drawRibbon(water,true,flowAlpha,mode);
       this.drawFlowParticles(reveal,flowPose,flowAlpha,mode);
       this.drawFlowHead(water,flowAlpha,mode);
@@ -740,7 +787,7 @@
         }
       }
       ctx.restore();
-      this.stats={progress:p,mode,deviceAlpha,paperAlpha,cardAlpha,pointReady:this.pointReady,pointBounds:this.pointBounds,origin:hasOrigin?origin:null,originProgress:hasOrigin?originAmount:null,phase:hasOrigin?'origin':p<.13?'proposal':p<.27?'agreement':p<.5?'comparison':p<.66?'point':p<.82?'nfc':p<.94?'simulation':'closing',comparison:{currentRate:Number(comparison.currentRate)||0,proposalRate:Number(comparison.proposalRate)||0,amount:Number(comparison.amount)||0},particles:this.mobile?(this.formationActive?38:42):74};
+      this.stats={progress:p,mode,deviceAlpha,paperAlpha,cardAlpha,pointReady:this.pointReady,pointBounds:this.pointBounds,ticketPrint:Number(smooth(.825,.9,p).toFixed(3)),origin:hasOrigin?origin:null,originProgress:hasOrigin?originAmount:null,phase:hasOrigin?'origin':p<.13?'proposal':p<.27?'agreement':p<.5?'comparison':p<.66?'point':p<.82?'nfc':p<.94?'simulation':'closing',comparison:{currentRate:Number(comparison.currentRate)||0,proposalRate:Number(comparison.proposalRate)||0,amount:Number(comparison.amount)||0},particles:this.mobile?(this.formationActive?38:42):74};
     }
   }
 
