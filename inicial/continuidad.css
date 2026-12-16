@@ -57,3 +57,5 @@ body>main,.site-footer{max-width:1184px}
 .workspace-motion-pause:focus-visible{outline:3px solid #8bd8ea;outline-offset:4px}
 .workspace-motion-pause:disabled{color:#91aebf;cursor:default}
 html[data-ui-motion-paused="true"] body::before,html[data-ui-motion-paused="true"] .hero-paper,html[data-ui-motion-paused="true"] .hero-ribbon .ribbon-travel{animation-play-state:paused!important}
+/* El halo decorativo no genera desplazamiento horizontal en pantallas medianas. */
+.connected-hero{overflow-x:clip}
