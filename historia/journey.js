@@ -238,7 +238,7 @@
   if('IntersectionObserver' in window)new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;if(visible){lastTime=0;schedule();maybeAutoStart();}else{stopTour();stopSound();}},{threshold:0}).observe(cinema);
   const loadImage=url=>new Promise(resolve=>{const image=new Image();image.onload=image.onerror=()=>resolve(image);image.src=url;});
   const autoStartFallback=setTimeout(()=>{visualReady=true;maybeAutoStart();},2500);
-  Promise.all([loadImage('historia/assets/mercado-pago.png'),loadImage('historia/assets/point-smart-2-cutout.png')]).then(([logo,point])=>{
+  Promise.all([loadImage('historia/assets/mercado-pago.png'),loadImage('historia/assets/point-smart-2-cutout.webp')]).then(([logo,point])=>{
     try{if(typeof window.AcuerdoRenderer!=='function')throw new Error('Renderer unavailable');renderer=new window.AcuerdoRenderer(canvas,logo,point);resize();}
     catch(error){canvas.hidden=true;$('canvas-fallback').hidden=false;resize();}
     visualReady=true;clearTimeout(autoStartFallback);maybeAutoStart();

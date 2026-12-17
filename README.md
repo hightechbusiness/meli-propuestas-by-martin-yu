@@ -14,9 +14,9 @@ Prepará una propuesta de Mercado Pago desde el celular o la computadora. La **v
 
 - **Inicio:** la historia de cómo nació el proyecto, desde el ingreso al equipo en junio hasta una propuesta que llega al mostrador. Se recorre con scroll o con Ver recorrido; incluye acceso directo al generador.
 - **Crear propuesta:** la versión inicial para preparar un PDF. Guía vuelve a abrir su bienvenida; el logo e Inicio regresan a la portada.
-- **Equipo:** funciones ampliadas, acceso verificado y enlaces al proyecto en GitHub.
+- **Equipo:** funciones ampliadas y enlaces al proyecto en GitHub.
 
-La portada usa una escena ilustrativa y dos tasas de ejemplo; no publica el maestro completo ni ejecuta transacciones. El sonido de confirmación es el archivo breve elegido para la escena y puede desactivarse. No incluye un contador público.
+La portada usa una escena ilustrativa y dos tasas de ejemplo; no publica condiciones internas ni ejecuta transacciones. El sonido de confirmación es el archivo breve elegido para la escena y puede desactivarse. No incluye un contador público.
 
 ## Una propuesta lista en pocos pasos
 
@@ -31,7 +31,7 @@ La portada usa una escena ilustrativa y dos tasas de ejemplo; no publica el maes
 
 Las referencias son una copia incorporada a esta versión, no una consulta en vivo. Confirmá las condiciones aplicables y la vigencia antes de compartir una oferta. La categoría organiza condiciones comerciales y no se asigna automáticamente por facturación. Categoría y round no aparecen en el PDF del cliente. En chino, débito se presenta como **现金卡**.
 
-**Cat. 6, R5+ y condiciones especiales** se gestionan en el [espacio del equipo](https://hightechbusiness.github.io/meli-propuestas-by-martin-yu/equipo/), con acceso verificado.
+Las **condiciones ampliadas** se gestionan en el [espacio del equipo](https://hightechbusiness.github.io/meli-propuestas-by-martin-yu/equipo/).
 
 ## Tu tabla, cuando la necesites
 
@@ -49,21 +49,21 @@ La entrada muestra los principios en un fondo animado, con luces lentas y las op
 
 El inicio continúa la paleta azul y amarilla de la bienvenida, con luz suave y una propuesta flotante. El editor organiza las condiciones en un entorno oscuro; la propuesta y el PDF conservan el papel claro y las tasas amarillas. **Crear propuesta PDF** confirma visualmente la generación sin reproducir sonido. Se respeta movimiento reducido.
 
-El [espacio del equipo](https://hightechbusiness.github.io/meli-propuestas-by-martin-yu/equipo/) explica las opciones ampliadas y conserva el ingreso con identidad verificada. También permite recorrer el README, los cambios publicados y las plantillas para mejoras y problemas.
+El [espacio del equipo](https://hightechbusiness.github.io/meli-propuestas-by-martin-yu/equipo/) explica las opciones ampliadas. También permite recorrer el README, los cambios publicados y las plantillas para mejoras y problemas.
 
 ## Qué podés gestionar
 
-| Herramienta | Versión inicial · acceso libre | Espacio del equipo · acceso verificado |
+| Herramienta | Versión inicial · acceso libre | Espacio del equipo |
 | --- | --- | --- |
-| Tasas de referencia | Cat. 1–5, provincia y acreditación | Maestro completo y condiciones especiales |
+| Tasas de referencia | Cat. 1–5, provincia y acreditación | Condiciones ampliadas |
 | Financiación | PSJ–R5; 2, 3, 6, 9, 12 y 18 cuotas | Incluye opciones especiales |
 | Medios visibles | Débito, prepaga, crédito y QR seleccionable | Catálogo y opciones ampliadas |
 | Impuestos | IVA 21% configurable | IVA e IIBB configurables |
 | Oferta | Validez y datos opcionales del asesor/comercio | Personalización ampliada |
 | Archivo | PDF con un diseño unificado | PNG y PDF, más diseños |
 | Idiomas | Español o chino; editor en español | Español o chino |
-| Comparación con competencia | Espacio del equipo | Opcional en cada propuesta |
-| Reutilización | Tabla local e importación/exportación JSON | Propuestas y maestro local |
+| Comparación | Espacio del equipo | Actual versus propuesta, opcional |
+| Reutilización | Tabla local e importación/exportación JSON | Propuestas y tablas locales |
 
 ## Tus datos
 
@@ -71,9 +71,7 @@ El formulario, las imágenes del PDF y los respaldos se procesan en tu navegador
 
 La versión inicial no envía eventos a un contador central. Para seguir el interés en el código público, podés usar las [estadísticas del repositorio en GitHub](https://github.com/hightechbusiness/meli-propuestas-by-martin-yu/graphs/traffic), disponibles para quienes tienen permisos de escritura. Miden tráfico del repositorio; no cuentan PDFs generados ni visitas a GitHub Pages.
 
-El uso privado del equipo se registra por separado: correo verificado, acción y fecha/hora, visibles sólo con las cuentas administradoras autorizadas. El alojamiento puede conservar sus registros técnicos habituales.
-
-Este repositorio público contiene la presentación, la versión inicial, el portal de acceso y las plantillas para sugerencias. Las referencias publicadas se limitan al segmento aprobado de Cat. 1–5 y PSJ–R5. No contiene Cat. 6 precargada, R5+, planes especiales, competencia, el maestro completo ni los archivos internos del proyecto. Las tablas propias no se incorporan al repositorio.
+Este repositorio público contiene la presentación, la versión inicial, la página del equipo y las plantillas para sugerencias. Las referencias publicadas se limitan al segmento aprobado de Cat. 1–5 y PSJ–R5. No contiene condiciones fuera de ese segmento ni archivos internos del proyecto. Las tablas propias no se incorporan al repositorio.
 
 ## Cómo fue creciendo
 
@@ -81,7 +79,7 @@ Este repositorio público contiene la presentación, la versión inicial, el por
 | --- | --- |
 | Propuesta propia | Perfil del asesor, condiciones editables y datos opcionales del comercio. |
 | Comunicación más clara | Logo oficial, diseños adaptables, español o chino y PNG/PDF en el espacio del equipo. |
-| Trabajo en equipo | Acceso verificado y registro privado de actividad. |
+| Trabajo en equipo | Un espacio propio con funciones ampliadas. |
 | Entrada de acceso libre | PDF, medios visibles, bienvenida y tablas personales reutilizables. |
 | Menos pasos para compartir | Referencias Cat. 1–5, financiación por round, IVA y validez. |
 
