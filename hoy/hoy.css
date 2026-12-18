@@ -59,6 +59,26 @@ h1{font-size:clamp(40px,5.6vw,72px);line-height:1;letter-spacing:-2.5px;font-wei
 .site-foot a{color:#a9b8c8}
 .noscript{padding:20px 6%;font-size:15px}
 
+/* el color del equipo: borde iris que gira, luces conectadas y, en grande, fondo oscuro con luces de colores */
+@property --iris-a{syntax:'<angle>';initial-value:0deg;inherits:false}
+.card.team{border:0;isolation:isolate;overflow:hidden}
+.card.team:before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.6px;z-index:-1;pointer-events:none;
+  background:conic-gradient(from var(--iris-a),#7fe3ec,#7aa8ff,#c59bff,#ffb39a,#ffe478,#7fe3ec);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);mask-composite:exclude;animation:iris-spin 6s linear infinite}
+.card.team .net{position:absolute;inset:0;width:100%;height:100%;z-index:-1;opacity:.5;pointer-events:none}
+.card.team .net circle{fill:#fff;animation:iris-tw 2.6s ease-in-out infinite}
+.card.team .net circle:nth-of-type(2){animation-delay:-.8s}.card.team .net circle:nth-of-type(3){animation-delay:-1.6s}.card.team .net circle:nth-of-type(4){animation-delay:-.4s}.card.team .net circle:nth-of-type(5){animation-delay:-2s}
+.card.team .net line{stroke:#fff;stroke-width:.5;opacity:.3}
+.card.team .ic b{color:#c59bff}
+.card.main.team{color:#fff;background:radial-gradient(circle at 20% 10%,#7fe3ec66,transparent 45%),radial-gradient(circle at 85% 30%,#c59bff66,transparent 50%),radial-gradient(circle at 60% 95%,#ffb39a55,transparent 50%),#121a3a;background-size:160% 160%;animation:iris-flow 10s ease-in-out infinite}
+.card.main.team p{color:#c7d2ec}.card.main.team .ic{color:#9ef0f5}.card.main.team .ar{color:#ffe478}
+.card.main.team .go{background:linear-gradient(90deg,#9ef0f5,#c59bff,#ffc6ad);color:#0d1530}
+.hit.team-btn{background:linear-gradient(90deg,#3fb6d6,#6d7dff,#a46bff);animation:invite-iris 2s ease-out infinite}
+@keyframes iris-spin{to{--iris-a:360deg}}
+@keyframes iris-flow{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+@keyframes iris-tw{50%{opacity:.2}}
+@keyframes invite-iris{0%{box-shadow:0 0 0 0 #9fb8ffaa}70%{box-shadow:0 0 0 12px #9fb8ff00}100%{box-shadow:0 0 0 0 #9fb8ff00}}
+
 /* la Point de la historia */
 .dev{position:relative;justify-self:center;width:min(640px,46vw,calc((100svh - 90px)*.86));aspect-ratio:.86}
 .dev canvas{position:absolute;left:0;top:0;transform-origin:0 0;pointer-events:none}
@@ -90,6 +110,6 @@ h1{font-size:clamp(40px,5.6vw,72px);line-height:1;letter-spacing:-2.5px;font-wei
   h1{font-size:40px;letter-spacing:-1.6px;margin-top:12px}
 }
 @media (prefers-reduced-motion:reduce){
-  .tab .dot,.hit{animation:none}
+  .tab .dot,.hit,.card.team:before,.card.team .net circle,.card.main.team{animation:none}
   .card,.focus .dev{transition:none}
 }
