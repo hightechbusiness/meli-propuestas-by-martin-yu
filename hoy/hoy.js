@@ -26,8 +26,13 @@
   };
 
   /* ---------- tarjetas: quien usa el equipo ve el equipo primero ---------- */
+  /* El equipo tiene color propio (borde iris que gira y luces conectadas), en chico y en grande. */
+  var NET_S = '<svg class="net" viewBox="0 0 100 60" preserveAspectRatio="none" aria-hidden="true"><line x1="10" y1="48" x2="38" y2="30"/><line x1="38" y1="30" x2="70" y2="40"/><line x1="70" y1="40" x2="92" y2="14"/><circle cx="10" cy="48" r="1.2"/><circle cx="38" cy="30" r="1.2"/><circle cx="70" cy="40" r="1.2"/><circle cx="92" cy="14" r="1.2"/></svg>';
+  var NET_L = '<svg class="net" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><line x1="12" y1="80" x2="34" y2="58"/><line x1="34" y1="58" x2="62" y2="70"/><line x1="62" y1="70" x2="86" y2="40"/><line x1="86" y1="40" x2="70" y2="16"/><circle cx="12" cy="80" r="1"/><circle cx="34" cy="58" r="1"/><circle cx="62" cy="70" r="1"/><circle cx="86" cy="40" r="1"/><circle cx="70" cy="16" r="1"/></svg>';
   function card(kind, cls, ic, title, text, go) {
-    return '<a class="card ' + cls + '" href="' + DEST[kind].url + '" data-go="' + kind + '"><span class="ar" aria-hidden="true">↗</span>' +
+    var team = kind === 'team';
+    if (team) cls += ' team';
+    return '<a class="card ' + cls + '" href="' + DEST[kind].url + '" data-go="' + kind + '">' + (team ? (go ? NET_L : NET_S) : '') + '<span class="ar" aria-hidden="true">↗</span>' +
       '<span><span class="ic">' + ic + '</span><h2>' + title + '</h2><p>' + text + '</p></span>' + (go ? '<span class="go">' + go + '</span>' : '') + '</a>';
   }
   $('#acciones').innerHTML = member
@@ -157,6 +162,7 @@
     var c = photoRect.apply(null, COBRAR); if (!c) { hit.hidden = true; return; }
     var d = dev.getBoundingClientRect(), w = c.right - c.left, hh = c.bottom - c.top;
     var label = member ? (w >= 120 ? 'Herramienta del equipo' : 'Entrar al equipo') : 'Crear propuesta';
+    hit.classList.toggle('team-btn', member);
     if (hit.dataset.label !== label) { hit.dataset.label = label; hit.innerHTML = label + ' <i aria-hidden="true">›</i>'; hit.setAttribute('aria-label', label); }
     hit.hidden = false;
     hit.style.left = (c.left - d.left) + 'px'; hit.style.top = (c.top - d.top) + 'px'; hit.style.width = w + 'px'; hit.style.height = hh + 'px';
