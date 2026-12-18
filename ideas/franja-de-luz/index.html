@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>Franja de luz liviana · Ideas · Meli Propuestas</title>
+  <link rel="icon" href="../../historia/assets/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../ideas.css">
+  <link rel="stylesheet" href="franja.css">
+</head>
+<body>
+  <main>
+    <a class="back" href="../">← Ideas</a>
+    <p class="eyebrow">Mini herramienta</p>
+    <h1>Franja de luz<br><em>liviana.</em></h1>
+    <p class="lead">Un trazo fijo en SVG con un degradado y dos cometas que lo recorren. El navegador sólo mueve dos círculos, así que el costo es mínimo. Con "reducir movimiento" los cometas se ocultan.</p>
+    <div class="stage" id="stage">
+      <svg class="trail" viewBox="0 0 190 170" aria-hidden="true">
+        <defs>
+          <linearGradient id="tg" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#87e8f1" stop-opacity="0"/><stop offset=".35" stop-color="#87e8f1"/><stop offset=".75" stop-color="#ffe478"/><stop offset="1" stop-color="#ffe478" stop-opacity="0"/></linearGradient>
+          <radialGradient id="cg"><stop offset="0" stop-color="#fff"/><stop offset=".35" stop-color="#ffe478" stop-opacity=".9"/><stop offset="1" stop-color="#ffe478" stop-opacity="0"/></radialGradient>
+          <path id="tp" d="M192 -4 C150 4 98 20 66 44 C36 68 34 106 60 124 C88 144 132 132 138 100 C144 70 112 52 84 60 C62 66 52 84 56 100"/>
+        </defs>
+        <use href="#tp" class="glow"/><use href="#tp" class="core"/>
+        <circle r="4" fill="url(#cg)" class="comet"><animateMotion dur="7s" repeatCount="indefinite"><mpath href="#tp"/></animateMotion></circle>
+        <circle r="2.6" fill="url(#cg)" class="comet"><animateMotion dur="7s" begin="-3.4s" repeatCount="indefinite"><mpath href="#tp"/></animateMotion></circle>
+      </svg>
+      <p class="label" id="label">En reposo</p>
+    </div>
+    <div class="row"><button class="btn" type="button" id="light">Encender (como al aprobar)</button></div>
+    <h2>Cómo usarla</h2>
+    <p class="lead">Copiá el bloque <code>&lt;svg class="trail"&gt;</code> y <code>franja.css</code>. Para "encenderla", agregá la clase <code>on</code> al contenedor.</p>
+    <pre>&lt;div class="stage on"&gt; … &lt;svg class="trail"&gt; … &lt;/svg&gt; &lt;/div&gt;</pre>
+    <footer>Parte de <a href="../../hoy/">Meli Propuestas</a> · by Martin Yu</footer>
+  </main>
+  <script src="franja.js"></script>
+</body>
+</html>

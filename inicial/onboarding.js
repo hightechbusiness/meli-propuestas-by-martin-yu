@@ -39,7 +39,5 @@
   if(typeof motionPreference?.addEventListener==='function')motionPreference.addEventListener('change',preferenceChanged);
   else if(typeof motionPreference?.addListener==='function')motionPreference.addListener(preferenceChanged);
   reopen.addEventListener('click',open);reopen.disabled=false;paintPause();
-  let seen=false;try{seen=window.localStorage.getItem(KEY)==='seen';}catch(_){}
-  const forceWelcome=new URLSearchParams(window.location.search).get('inicio')==='1';
-  if(forceWelcome||!seen)open();
+  /* La bienvenida ya no se abre sola: los principios viven en la historia. Queda disponible desde Guía. */
 })();

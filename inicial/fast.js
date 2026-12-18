@@ -221,8 +221,13 @@
     const tabs = [...document.querySelectorAll('[data-inicial-mode]')];
     const setMode = mode => { const isFast = mode !== 'expert'; fast.hidden = !isFast; expert.hidden = isFast; tabs.forEach(t => { const on = (t.dataset.inicialMode === 'fast') === isFast; t.classList.toggle('is-on', on); t.setAttribute('aria-selected', String(on)); }); store.set(MODE, isFast ? 'fast' : 'expert'); };
     tabs.forEach(t => t.addEventListener('click', () => setMode(t.dataset.inicialMode)));
-    const wantsExpert = location.hash === '#generador' || store.get(MODE) === 'expert';
+    const wantsTable = location.hash === '#mi-tabla';
+    const wantsExpert = wantsTable || location.hash === '#generador' || store.get(MODE) === 'expert';
     setMode(wantsExpert ? 'expert' : 'fast');
+    /* Desde "Hoy": Mi tabla guardada abre el modo experto con la tabla propia, si existe en este navegador. */
+    if (wantsTable && store.get('meli-propuestas-local-rates-v1')) { const src = document.getElementById('sourceMode'); if (src) { src.value = 'custom'; src.dispatchEvent(new Event('change', { bubbles: true })); } }
+    /* Quien entra a la herramienta del equipo ve esa opción primero en "Hoy". */
+    document.addEventListener('click', e => { if (e.target.closest('.team-access-link')) store.set('meli-propuestas-usa-equipo-v1', '1'); });
     window.addEventListener('hashchange', () => { if (location.hash === '#generador') setMode('expert'); });
     document.addEventListener('click', e => { const a = e.target.closest('a[href="#generador"]'); if (a) setMode('expert'); });
   }

@@ -1,3 +1,9 @@
+/* Quien entra a la herramienta del equipo ve esa opción primero en "Hoy". Sólo en este navegador. */
+document.addEventListener('click', event => {
+  const link = event.target.closest('a[href^="https://propuestas-que-conectan.pages.dev"]');
+  if (link) { try { window.localStorage.setItem('meli-propuestas-usa-equipo-v1', '1'); } catch (_) {} }
+});
+
 (() => {
   'use strict';
   const link = document.getElementById('request-gmail');
