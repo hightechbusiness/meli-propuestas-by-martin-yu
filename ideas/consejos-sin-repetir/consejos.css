@@ -1,0 +1,6 @@
+.tip{margin-top:26px;display:flex;gap:12px;align-items:flex-start;background:#0f192cdd;border:1px solid #a8bace26;border-left:3px solid var(--yellow);border-radius:14px;padding:14px 16px;font-size:16px}
+.tip b{flex:none;font-size:10px;letter-spacing:1.6px;color:var(--yellow);padding-top:4px}
+.tip span{animation:fade .35s ease}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.count{color:#9fb0c2;font-size:13px;margin:10px 0 0}
+h2{margin-top:34px;font-weight:600}

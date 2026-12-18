@@ -1,0 +1,10 @@
+.printer{position:relative;width:200px;height:170px;margin-top:90px;background:linear-gradient(#ffe600,#e9cf00);border-radius:18px 18px 22px 22px;box-shadow:0 30px 50px #0008}
+.slot{position:absolute;left:24px;right:24px;top:14px;height:6px;border-radius:3px;background:#3a3300}
+.paper{position:absolute;left:34px;right:34px;bottom:156px;height:120px;background:linear-gradient(#fff,#f1f1ec);color:#151515;
+  font:700 12px/1.5 "Courier New",ui-monospace,monospace;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;
+  transform:translateY(100%);clip-path:inset(0 0 0 0)}
+.paper.out{animation:feed .8s forwards}
+@keyframes feed{0%{transform:translateY(100%);animation-timing-function:steps(7,end)}72%{transform:translateY(8%)}100%{transform:translateY(0)}}
+.opt{display:flex;align-items:center;gap:8px;color:#b4c3d1;font-size:14px}
+h2{margin-top:34px;font-weight:600}
+@media (prefers-reduced-motion:reduce){.paper.out{animation:none;transform:none}}

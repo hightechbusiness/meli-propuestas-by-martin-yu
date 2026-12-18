@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>Consejos sin repetir · Ideas · Meli Propuestas</title>
+  <link rel="icon" href="../../historia/assets/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../ideas.css">
+  <link rel="stylesheet" href="consejos.css">
+</head>
+<body>
+  <main>
+    <a class="back" href="../">← Ideas</a>
+    <p class="eyebrow">Mini herramienta</p>
+    <h1>Consejos<br><em>sin repetir.</em></h1>
+    <p class="lead">Mezcla la lista una vez y la recorre en ese orden. Recién cuando mostró todos vuelve a mezclar, y cuida que el primero de la vuelta nueva no sea el último de la anterior. El orden y la posición quedan en el navegador.</p>
+    <div class="tip" aria-live="polite"><b>CONSEJO</b><span id="tip">…</span></div>
+    <p class="count" id="count"></p>
+    <div class="row"><button class="btn" type="button" id="next">Otro</button><button class="btn ghost" type="button" id="reset">Empezar de nuevo</button></div>
+    <h2>Cómo usarla</h2>
+    <pre>const rotator = NoRepeat.create('mi-lista-v1', ['Uno', 'Dos', 'Tres']);
+rotator.next();    // devuelve el siguiente sin repetir
+rotator.seen();    // cuántos se mostraron en esta vuelta</pre>
+    <footer>Parte de <a href="../../hoy/">Meli Propuestas</a> · by Martin Yu</footer>
+  </main>
+  <script src="consejos.js"></script>
+</body>
+</html>
