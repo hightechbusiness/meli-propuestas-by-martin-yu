@@ -9,12 +9,18 @@
   var KEYS = { member: 'meli-propuestas-usa-equipo-v1', sound: 'meli-propuestas-sonido-v1', story: 'meli-propuestas-historia-vista-v1' };
   var store = {
     get: function (k) { try { return window.localStorage.getItem(k); } catch (_) { return null; } },
-    set: function (k, v) { try { window.localStorage.setItem(k, v); } catch (_) {} },
-    once: function (k) { try { if (window.sessionStorage.getItem(k)) return false; window.sessionStorage.setItem(k, '1'); } catch (_) {} return true; }
+    set: function (k, v) { try { window.localStorage.setItem(k, v); } catch (_) {} }
   };
   var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var member = store.get(KEYS.member) === '1';
-  var soundOn = store.get(KEYS.sound) !== '0';
+  /* Sonido: suena el primer cobro de cada sesión y después queda en pausa.
+     Con ♪ cada persona lo vuelve a activar (y queda activado) o lo apaga del todo. */
+  var SESSION_SOUND = 'meli-propuestas-sonido-sesion';
+  var soundPref = store.get(KEYS.sound);                 /* 'on' elegido · '0' apagado · vacío = automático */
+  if (soundPref === '1') soundPref = 'on';
+  var sessionHeard = false;
+  try { sessionHeard = window.sessionStorage.getItem(SESSION_SOUND) === '1'; } catch (_) {}
+  var soundOn = soundPref === 'on' || (soundPref !== '0' && !sessionHeard);
   /* Llegar a "Hoy" también cuenta como historia vista: la próxima vez se entra directo. */
   store.set(KEYS.story, '1');
 
@@ -58,8 +64,27 @@
 
   /* ---------- sonido: el mismo cobro de la historia + impresora térmica sintetizada ---------- */
   var soundBtn = $('#sound');
-  soundBtn.setAttribute('aria-pressed', String(soundOn));
-  soundBtn.addEventListener('click', function () { soundOn = !soundOn; store.set(KEYS.sound, soundOn ? '1' : '0'); soundBtn.setAttribute('aria-pressed', String(soundOn)); if (soundOn) { unlock(); setTimeout(function () { chime(0); }, 150); } });
+  var soundHint = document.createElement('span');
+  soundHint.className = 'sound-hint'; soundHint.setAttribute('aria-hidden', 'true'); soundHint.textContent = 'Sonido en pausa · ♪ para activarlo';
+  soundBtn.insertAdjacentElement('beforebegin', soundHint);
+  function paintSound() {
+    soundBtn.setAttribute('aria-pressed', String(soundOn));
+    soundBtn.title = soundOn ? 'Sonido del cobro: activado' : 'Sonido en pausa: tocá para activarlo';
+  }
+  paintSound();
+  /* quien vuelve en la misma sesión ve, por unos segundos, que el sonido quedó en pausa */
+  if (!soundOn && soundPref !== '0') { soundHint.classList.add('show'); setTimeout(function () { soundHint.classList.remove('show'); }, 4500); }
+  soundBtn.addEventListener('click', function () {
+    soundOn = !soundOn; soundPref = soundOn ? 'on' : '0'; store.set(KEYS.sound, soundPref); paintSound();
+    soundHint.classList.remove('show');
+    if (soundOn) { unlock(); setTimeout(function () { chime(0); }, 150); }
+  });
+  /* después del primer cobro con sonido, en modo automático, queda en pausa por el resto de la sesión */
+  function heardOnce() {
+    if (soundPref === 'on' || !soundOn) return;
+    try { window.sessionStorage.setItem(SESSION_SOUND, '1'); } catch (_) {}
+    soundOn = false; paintSound();
+  }
   var actx = null, chimeBuf = null, noiseBuf = null;
   function unlock() {
     if (!soundOn) return;
@@ -175,8 +200,8 @@
   function playCobro() {
     return new Promise(function (done) {
       var dur = 2500, at = function (p) { return (p - IDLE) / (PAID - IDLE) * dur; };
-      if (reduced) { ST.cur = .87; ST.dirty = true; chime(0); setTimeout(done, 900); return; }
-      chime(at(.825)); printer(at(.835), 7, (at(.9) - at(.835)) / 7);
+      if (reduced) { ST.cur = .87; ST.dirty = true; chime(0); heardOnce(); setTimeout(done, 900); return; }
+      chime(at(.825)); printer(at(.835), 7, (at(.9) - at(.835)) / 7); heardOnce();
       ST.anim = { from: IDLE, to: PAID, t0: performance.now(), dur: dur, done: done };
     });
   }
@@ -203,12 +228,12 @@
     if (busy) return; busy = true;
     var dest = DEST[kind];
     if (kind === 'team') { store.set(KEYS.member, '1'); }
-    var first = store.once('meli-propuestas-cobro-' + (kind === 'team' ? 'equipo' : 'crear'));
     var leave = function () { window.location.href = dest.url; };
     if (el) el.classList.add('press');
     wait(110).then(function () {
       if (el) el.classList.remove('press');
-      if (!first || !R || !pointTf) { var ok = chime(0); return wait(ok ? 320 : 60).then(leave); }
+      /* el cobro animado se ve siempre; sin la Point dibujada, sólo suena y se entra */
+      if (!R || !pointTf) { var ok = chime(0); heardOnce(); return wait(ok ? 320 : 60).then(leave); }
       document.body.classList.add('focus');
       return centerPoint().then(function () { return wait(120); }).then(playCobro).then(function () { return wait(300); })
         .then(function () { return expand(dest.color); }).then(leave);

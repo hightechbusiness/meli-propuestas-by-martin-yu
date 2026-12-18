@@ -11,7 +11,7 @@ Prepará una propuesta de Mercado Pago desde el celular o la computadora y compa
 ## Cómo se recorre
 
 - **La historia.** La primera vez se ve cómo nació el proyecto y los principios que lo guían. Se puede saltear y queda siempre a mano en la solapa **La historia**.
-- **Hoy.** Quien vuelve entra directo a *¿Qué hacemos hoy?*: crear una propuesta, retomar su tabla o ir a las herramientas del equipo. El botón de la Point hace lo mismo que la opción principal. La primera vez de cada sesión se ve el cobro con su sonido; después, sólo suena. El sonido se apaga con **♪**.
+- **Hoy.** Quien vuelve entra directo a *¿Qué hacemos hoy?*: crear una propuesta, retomar su tabla o ir a las herramientas del equipo. El botón de la Point hace lo mismo que la opción principal. Cada vez se ve el cobro; el sonido acompaña el primero de la sesión y después queda en pausa. Con **♪** se vuelve a activar o se apaga.
 - **MELI INSIGHT.** Un consejo práctico por visita, de una lista que no se repite hasta verla completa.
 - **Crear propuesta.** Modo Fast para resolver en el mostrador y Modo experto para ajustar cada medio. PDF en español o chino, con vista previa y opción de compartir por WhatsApp.
 - **Equipo.** Un espacio aparte con funciones ampliadas para asesores.

@@ -28,6 +28,8 @@ html{overflow-x:hidden}
 @keyframes pulse{50%{box-shadow:0 0 0 5px #ffe47800}0%{box-shadow:0 0 0 0 #ffe47866}}
 .sound{width:36px;height:36px;border-radius:50%;border:1px solid #a8bace33;background:transparent;color:#cfd8e2;font-size:14px}
 .sound[aria-pressed=false]{color:#66778a;text-decoration:line-through}
+.sound-hint{font-size:11px;color:#c9d6e2;background:#0f192cee;border:1px solid #a8bace33;border-radius:99px;padding:6px 10px;white-space:nowrap;opacity:0;transform:translateX(6px);transition:opacity .35s,transform .35s;pointer-events:none}
+.sound-hint.show{opacity:1;transform:none}
 .cta-top{background:var(--yellow);color:#111;border-radius:99px;padding:10px 16px;font-weight:700;font-size:13px;white-space:nowrap;text-decoration:none;transition:transform .3s var(--spring)}
 .cta-top:active{transform:scale(.95)}
 
@@ -102,6 +104,7 @@ h1{font-size:clamp(40px,5.6vw,72px);line-height:1;letter-spacing:-2.5px;font-wei
   .wordmark>span:last-child{display:none}.monogram{font-size:26px}
   .tab{padding:7px 11px;font-size:12px}
   .cta-top{display:none}
+  .sound-hint{position:absolute;right:6%;top:58px}
   .hub{grid-template-columns:1fr;padding-top:6px}
   .dev{grid-row:1;width:min(360px,92vw);aspect-ratio:.78;margin:-8px auto -12px}
   .cards{grid-template-columns:1fr 1fr;gap:10px}
