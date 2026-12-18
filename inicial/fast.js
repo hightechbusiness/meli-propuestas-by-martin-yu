@@ -179,7 +179,7 @@
               <button type="button" class="primary-button" data-fast-action="pdf">Descargar PDF</button>
               <button type="button" class="whatsapp-button" data-fast-action="wa">WhatsApp</button>
             </div>
-            <p class="team-access"><a class="team-access-link" href="https://propuestas-que-conectan.pages.dev/" rel="noopener">Acceso al equipo · Modo Fast con todas las tasas <span aria-hidden="true">→</span></a><small>Con tu cuenta @mercadolibre.com.</small></p>
+            <p class="team-access"><a class="team-access-link" href="https://propuestas-que-conectan.pages.dev/" rel="noopener">Acceso al equipo · Modo Fast con todas las tasas <span aria-hidden="true">→</span></a><small>Con tu cuenta de trabajo de Mercado Libre.</small></p>
             <p class="fast-status" role="status" aria-live="polite"></p>
           </div>
           <div class="fast-preview"><canvas id="fastPublicCanvas" width="1240" height="1754" aria-label="Flyer con todas las tasas"></canvas><p class="fast-hint">Se genera en tu navegador. No se envían datos.</p></div>
