@@ -59,3 +59,12 @@ body>main,.site-footer{max-width:1184px}
 html[data-ui-motion-paused="true"] body::before,html[data-ui-motion-paused="true"] .hero-paper,html[data-ui-motion-paused="true"] .hero-ribbon .ribbon-travel{animation-play-state:paused!important}
 /* El halo decorativo no genera desplazamiento horizontal en pantallas medianas. */
 .connected-hero{overflow-x:clip}
+
+/* Lectura en celular: tamaños mínimos legibles */
+@media (max-width:760px){
+  .eyebrow{font-size:10.5px!important;letter-spacing:.12em}
+  .nav-cta,.welcome-reopen{font-size:12px!important}
+  .hero-create,.primary-button,.table-button{font-size:14px!important}
+  .hero-language,.edition-label,.edition-label small,.workspace-motion-pause,.local-table-badge,.local-category{font-size:12px!important}
+  .local-table-heading small,.table-base-note,.local-table-scroll-hint,.local-table-note,.table-status,.comparison-hint,.scope-note,.fast-kicker{font-size:12.5px!important;line-height:1.45}
+}
