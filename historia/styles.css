@@ -43,3 +43,10 @@ dialog{color:var(--light);background:#112031;border:1px solid #74899b4d;border-r
 @keyframes team-spin{to{--iris-a:360deg}}@keyframes team-flow{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}@keyframes team-tw{50%{opacity:.25}}
 @media(prefers-reduced-motion:reduce){.final-actions .team-link,.final-actions .team-link:before,.final-actions .team-link:after{animation:none}}
 [data-ui-motion-paused=true] .final-actions .team-link,[data-ui-motion-paused=true] .final-actions .team-link:before,[data-ui-motion-paused=true] .final-actions .team-link:after{animation-play-state:paused}
+
+/* Lectura en celular: tamaños mínimos legibles */
+@media (max-width:760px){
+  .eyebrow{font-size:10.5px!important;letter-spacing:.12em}
+  .sound-hint{font-size:12px!important}
+  .hit{font-size:13px!important}
+}
