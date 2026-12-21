@@ -110,6 +110,21 @@
       this.buildPaperTexture();
       this.buildDeviceTexture(0,0);
       this.buildDemoCard();
+      // En el celular, el navegador puede vaciar los lienzos que no se ven cuando la pestaña queda en segundo plano
+      // (la Point desaparecía al volver). Al regresar se vuelven a armar las texturas y se avisa para redibujar.
+      this.hiddenAt=0;this.onRestore=null;
+      const back=()=>{this.restoreTextures();if(typeof this.onRestore==='function')this.onRestore();};
+      if(typeof document!=='undefined'&&document.addEventListener){
+        document.addEventListener('visibilitychange',()=>{if(document.hidden)this.hiddenAt=Date.now();else if(this.hiddenAt&&Date.now()-this.hiddenAt>800){this.hiddenAt=0;back();}});
+        window.addEventListener('pageshow',event=>{if(event.persisted)back();});
+      }
+      if(canvas&&canvas.addEventListener)canvas.addEventListener('contextrestored',back);
+    }
+
+    restoreTextures() {
+      this.textureKey='';this.paintedAmount='';
+      this.buildPaperTexture();this.buildDeviceTexture(0,0);this.buildDemoCard();
+      this.pointReady=false;this.preparePointTexture();
     }
 
     resize(width,height,dpr=1) {

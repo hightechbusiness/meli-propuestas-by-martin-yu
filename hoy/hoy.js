@@ -133,6 +133,8 @@
     R.ctx.drawImage = function (img) { if (img === R.pointTexture && arguments.length === 3) pointTf = R.ctx.getTransform(); return draw.apply(null, arguments); };
     dev.appendChild(canvas);
     pointImg.onload = logoImg.onload = function () { ST.dirty = true; };
+    /* al volver a la pestaña (o con "atrás") el renderer rearma la Point: acá sólo se vuelve a dibujar */
+    R.onRestore = function () { if (!busy) layout(1); ST.dirty = true; };
     pointImg.src = '../historia/assets/point-smart-2-cutout.webp';
     logoImg.src = '../historia/assets/mercado-pago.png';
     layout(1);
